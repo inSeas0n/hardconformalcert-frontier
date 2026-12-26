@@ -1,4 +1,5 @@
 # HardConformalCert — Pure-Init Lean 4.37.0 Verification of Hard Online Conformal Constraints (`arXiv:2611.22646`)
+> DOI (`v1.0.0`): 10.5281/zenodo.25647821 (Concept 25647820)
 > Formal 5-pillar proofs (P1-P5), sharpness witnesses (W1-W3), zero-dep Python exact-rational engine, red-team suite (RT1-RT4), and read-only Channel-1 Connectome calibration & Evergreen CBF audit for Mingrui Liu (arXiv:2611.22646), consuming verbatim ConstellationCore v2.0.0 (RatQ, LinAlg, FinSum, CertComb, RatInterval, WireJson; 44 refs, 0 duplicates).
 > Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent research; not affiliated with the author of arXiv:2611.22646, George Mason University, Google/DeepMind/Alphabet, or Springer Nature.
 > Version: `v1.0.0` (Local Pre-Publish Sealed) | Canon: ConstellationCore v2.0.0 (https://doi.org/10.5281/zenodo.25448872)
