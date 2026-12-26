@@ -280,7 +280,8 @@ def run_verification(*, strict: bool = False, skip_lean_build: bool = False) -> 
     tcb_ok = (
         bool(tcb["passed"])
         and bool(tcb_self["ok"])
-        and tcb_self["passed_cases"] == 8
+        and tcb_self["total_cases"] >= 14
+        and tcb_self["passed_cases"] == tcb_self["total_cases"]
         and tcb_disk_ok
     )
 

@@ -11,16 +11,16 @@
     "tier1_transitive_closure_loc": 39,
     "tier2_model_loc": 682,
     "disjoint_proof_lean_loc": 1818,
-    "safe_host_python_loc": 2177,
-    "total_project_owned_loc": 4716,
-    "tier1_ratio": 0.00827,
-    "tier1_percent": 0.827
+    "safe_host_python_loc": 2350,
+    "total_project_owned_loc": 4889,
+    "tier1_ratio": 0.007977,
+    "tier1_percent": 0.7977
   },
   "stratum_5_vendored_canon": {
     "vendored_canon_loc": 5726,
-    "full_repo_loc": 10442,
-    "full_repo_tier1_ratio": 0.003735,
-    "full_repo_tier1_percent": 0.3735
+    "full_repo_loc": 10615,
+    "full_repo_tier1_ratio": 0.003674,
+    "full_repo_tier1_percent": 0.3674
   },
   "lean_holes_count": 0,
   "lean_holes": [],
@@ -135,17 +135,17 @@
     {
       "file": "scripts/trust_audit.py",
       "stratum": "stratum4_safe_host",
-      "code_loc": 364
+      "code_loc": 535
     },
     {
       "file": "scripts/verify_all.py",
       "stratum": "stratum4_safe_host",
-      "code_loc": 401
+      "code_loc": 402
     },
     {
       "file": "tests/test_hardconformalcert.py",
       "stratum": "stratum4_safe_host",
-      "code_loc": 285
+      "code_loc": 286
     },
     {
       "file": "tests/test_red_team.py",
@@ -155,8 +155,8 @@
   ],
   "self_test": {
     "ok": true,
-    "total_cases": 8,
-    "passed_cases": 8,
+    "total_cases": 14,
+    "passed_cases": 14,
     "cases": [
       {
         "name": "anti_goodhart_vendor_excluded",
@@ -188,6 +188,30 @@
       },
       {
         "name": "accept_benign_python_string_literal",
+        "passed": true
+      },
+      {
+        "name": "reject_lean_interpolated_s_sorry",
+        "passed": true
+      },
+      {
+        "name": "reject_lean_interpolated_m_sorry",
+        "passed": true
+      },
+      {
+        "name": "accept_benign_lean_backtick_name_literal",
+        "passed": true
+      },
+      {
+        "name": "reject_python_ast_aliased_os_system",
+        "passed": true
+      },
+      {
+        "name": "reject_python_ast_variable_shell_kwarg",
+        "passed": true
+      },
+      {
+        "name": "reject_python_ast_getattr_builtins_eval",
         "passed": true
       }
     ]

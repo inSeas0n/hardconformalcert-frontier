@@ -210,7 +210,8 @@ def test_dual_tcb_anti_goodhart_self_tests_and_dynamic_sorry_rejection(tmp_path:
 
     st = run_hard_negative_self_tests()
     assert st["ok"] is True
-    assert st["passed_cases"] == 8
+    assert st["total_cases"] >= 14
+    assert st["passed_cases"] == st["total_cases"]
 
     # Dynamic sorry rejection in disposable tmp_path
     (tmp_path / "lean" / "HardConformalCert" / "Spec").mkdir(parents=True)
