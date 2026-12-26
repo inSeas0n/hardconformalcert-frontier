@@ -1,0 +1,90 @@
+{
+  "schema_version": "hardconformalcert.channel1_audit.v1",
+  "ok": true,
+  "read_only_enforced": true,
+  "external_writes": 0,
+  "gpu_vram_mib": 0,
+  "evergreen_source_mode": "live_read_only",
+  "calibration_source_mode": "live_sqlite_ro",
+  "ev_calibration_ro": {
+    "available": true,
+    "uri_mode": "ro",
+    "total_predictions": 75,
+    "resolved_predictions": 75,
+    "domains_count": 4,
+    "stream_length": 75,
+    "raw_miscoverage_count": 15
+  },
+  "calibration_hard_conformal": {
+    "alpha": [
+      1,
+      10
+    ],
+    "B": [
+      1,
+      2
+    ],
+    "hard_final_k": 75,
+    "hard_final_M": [
+      8,
+      1
+    ],
+    "hard_final_S": [
+      0,
+      1
+    ],
+    "hard_clamps": 24,
+    "hard_violations": 0,
+    "soft_final_S": [
+      -7,
+      1
+    ],
+    "soft_violations": 34,
+    "ville_W_final": [
+      1,
+      2
+    ],
+    "ville_safe": true,
+    "slack_eq_B_minus_W": true
+  },
+  "adversarial_burst_stress": {
+    "burst_steps": 4,
+    "hard_final_S": [
+      9,
+      10
+    ],
+    "hard_clamps": 4,
+    "hard_violations": 0,
+    "soft_final_S": [
+      -31,
+      10
+    ],
+    "soft_violations": 4
+  },
+  "evergreen_cbf_bridge": {
+    "ledger_sha256": "2c4e6a9271c8da2ca1b33bfb7509e3b146b7f63112b6a24cbc9e4de2689353c3",
+    "surface_cap_S_star": [
+      200,
+      3
+    ],
+    "active_surface_S_eff": 31,
+    "total_specs": 259,
+    "alerts_count": 0,
+    "dag_acyclic": true,
+    "headroom_h": [
+      107,
+      3
+    ],
+    "gamma_decay": [
+      1,
+      5
+    ],
+    "cbf_floor": [
+      428,
+      15
+    ],
+    "cbf_preserved": true,
+    "ville_safe": true,
+    "slack_eq_B_minus_W": true
+  }
+}

@@ -1,0 +1,249 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "HardConformalCert: Pure-Init Lean 4.37.0 Verification of the Minimax Price of Hard Coverage Constraints in Online Conformal Prediction (arXiv:2611.22646)"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) formal verification
+    and zero-dependency Python exact-rational reference engine for Mingrui Liu
+    (arXiv:2611.22646), "The Price of Hard Coverage Constraints in Online Conformal
+    Prediction" (2026-11). Consumes verbatim vendored `ConstellationCore v2.0.0` (`RatQ`,
+    `LinAlg`, `FinSum`, `CertComb`, `RatInterval`, `WireJson`; 44 canon references across 6
+    pillars, 0 duplicate candidates, `PIN_VERIFIED`) to formalize all five pillars (`P1-P5`):
+    P1 inductive hard pathwise coverage budget invariant (`S_k = alpha*k + B - M_k >= 0`),
+    fail-closed full-set clamping necessity (`S_{k-1} + alpha < 1 => e_k = 0`), `FinSum`
+    indicator bounds, `RatInterval` slack enclosure, and soft-vs-hard separation witness `W1`
+    (`S_soft = -9/10 < 0` vs `S_hard = 1/10 >= 0`); P2 monotone regularity size-coverage
+    coupling and arbitrary-horizon `FinSum` cumulative excess bracketing; P3 exact algebraic
+    3-regime minimax trichotomy separation (`0 < 6(r - 1) < r^2 < r^3` at `T = r^6`, `r >= 7`,
+    `W2`: `42 < 64 < 512`), ratio divergence `T^{1/2}/T^{1/3} = T^{1/6} > 1`, and exact
+    rational 3-term and 2-term AM-GM minimax lower bounds (`Omega(T^{1/3})` and
+    `Omega(sqrt(T))`) with exact balance tightness (`W3`: `12^3 = 1728`, `8^2 = 64`); P4
+    distribution-free adaptive empirical-quantile domination with `(1 + 2*kappa)` excess cap
+    and zero-error oracle recovery; and P5 Channel-1 Connectome Evergreen CBF & Ville
+    excursion barrier isomorphism (`S_k = B - W_k >= 0 <=> W_k <= B`). Across 17 positive
+    Pure-Init Lean modules under `lean/` (`lake_dir = "lean"`, 16 project-owned + 1 verbatim
+    vendored `ConstellationCoreSingle.lean`, 59/59 Lake jobs), proves 74 audited project-owned
+    public theorems (4 zero-axiom `[]`, 70 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`)
+    plus 438 vendored canon theorems (512 public theorems total), restates 36 anonymous
+    headline examples with 37 `#guard_msgs` axiom pins (`4 []`, `33 [propext]`) in
+    `lean/Challenge.lean`, refutes 9/9 lowercase failing negative controls
+    (`lean/neg/neg_01..09.lean`, zero literal `sorry`), verifies 128/128 Lean-emitted balanced
+    golden vectors bit-for-bit against `python/hard_conformal.py` (`agreement_rate = 1.0`,
+    `pearson_r = 1.0`, `max_abs_drift = 0.0`), passes 4/4 adversarial red-team classes
+    (`RT1-RT4`), runs strictly read-only Channel-1 Connectome calibration & Evergreen CBF
+    audits (`?mode=ro`, 0 external writes, 0 B GPU), and enforces an Anti-Goodhart Dual-TCB
+    Tier-1 boundary of 0.8270% (39 / 4,716 project-owned LOC excluding 5,726 LOC vendored
+    canon; 10,442 full-repo LOC, full-repo ratio 0.3735%, 0-LOC Lean delta vs `rc`).
+    Independently replayed across 5/5 Lean 4 kernels (`con-leche`, `con-ron`,
+    `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "cs.LG"
+    - "math.ST"
+    - "stat.ML"
+    - "cs.LO"
+  msc2020:
+    - "62G15"
+    - "68T05"
+    - "68V15"
+    - "93D05"
+
+sources:
+  - title: "The Price of Hard Coverage Constraints in Online Conformal Prediction"
+    authors:
+      - "Mingrui Liu"
+    id: "https://arxiv.org/abs/2611.22646"
+    type: "preprint"
+    location: "Hard pathwise coverage constraint, 3-regime minimax trichotomy (Theta(log T) << Theta(T^{1/3}) << Theta(sqrt(T))), regularity size-coverage coupling, and distribution-free adaptive past-score tracking"
+    relationship: "formalizes"
+    license: "arXiv"
+    author_endorsement: "none"
+    note: "Primary theoretical reference formalized in Pure-Init Lean 4.37.0 (74 audited project-owned public theorems across P1-P5, sharpness witnesses W1-W3, and Channel-1 Connectome Evergreen CBF & Ville bridge) and verified 1:1 against 128 balanced golden vectors."
+  - title: "ConstellationCore v2.0.0: Shared Pure-Init Lean 4 Verification Canon (RatQ, LinAlg, FinSum, CertComb, RatInterval, WireJson)"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25448872"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean (vendored verbatim at lean/Vendor/ConstellationCoreSingle.lean)"
+    relationship: "builds-on"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Verbatim unmodified shared canon (318,445 B, 5,726 stripped code LOC, 7,131 raw lines, 438 public canon theorems, commit f195c7e6e3f2d26ea8346d56290e245bbb4ab3a0, SHA-256 70b26e3c3f774b0b06b71ea53a3c6af8cd9599fa52db77fc4a46f228d2df3044), excluded from the project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25448872"
+    relationship: "builds-on"
+    note: >-
+      Consumes ConstellationCore v2.0.0 across RatQ, LinAlg, FinSum, CertComb, RatInterval,
+      and WireJson (44 canon references, 0 duplicate candidates, PIN_VERIFIED) for exact
+      rational arithmetic, finite sums, interval enclosures, discrete CBF preservation, and
+      LF-safe golden-vector JSON serialization.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml
+      (v0.4), and comparator.json multi-kernel replay convention.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon (XHigh)"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning,
+        9/9 lowercase failing negative controls (`lean/neg/neg_01..09.lean`), Lean-to-Python
+        exact golden-vector parity (128 balanced vectors across 8 families), zero-dep Python
+        exact-rational conformal engine (`python/hard_conformal.py`), 4-class red-team suite
+        (`RT1-RT4`), read-only Channel-1 Connectome calibration & Evergreen CBF audit, 8/8
+        Anti-Goodhart Dual-TCB self-tests, and `agy-verify` 5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + Python 3 verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon
+    (XHigh); all Lean 4.37.0 proofs, negative controls, golden-vector parity checks, and 5-kernel
+    replays (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`)
+    were independently machine-checked. Independent personal research by Jordan D. Endres; not
+    affiliated with, endorsed by, or sponsored by the author of arXiv:2611.22646, George Mason
+    University, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 17 positive Pure-Init Lean 4.37.0 modules under `lean/` (`lake_dir = "lean"`: 16
+    project-owned modules + 1 verbatim vendored `ConstellationCoreSingle.lean`; 59/59 Lake jobs,
+    0 `sorry`, 0 Mathlib), 9 lowercase failing negative controls (`lean/neg/neg_01..09.lean`),
+    128 Lean-emitted balanced golden vectors (`agreement_rate = 1.0`, `pearson_r = 1.0`,
+    `max_abs_drift = 0.0`), zero-dep Python `python/{hard_conformal,verify_parity}.py`, read-only
+    `scripts/channel1_connectome_hard_conformal_audit.py`, and 14 pytest red-team, parity,
+    Channel-1 & governance tests. `lean/VerifyAxioms.lean` audits all 74 project-owned public
+    theorems (4 `[]`, 70 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`; plus 438 vendored
+    canon = 512 public theorems total). `lean/Challenge.lean` restates 36 anonymous headline
+    examples and axiom-pins 37 headline theorems (4 `[]`, 33 `[propext]`, 0 `Classical.choice`,
+    0 `Quot.sound`, 0 `sorryAx`, 0 `native_decide`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "python scripts/verify_all.py --strict"
+  main_results:
+    - declaration: "HardConformalCert.Proofs.hc01_single_step_hard_budget_invariant"
+      file: "lean/HardConformalCert/Proofs/HardBudgetEnvelope.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.p1_hardStep_preserves_invariant"
+      file: "lean/HardConformalCert/Proofs/HardBudgetEnvelope.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.hc01_inductive_trace_hard_budget_invariant"
+      file: "lean/HardConformalCert/Proofs/HardBudgetEnvelope.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.hc02_full_set_clamp_necessity"
+      file: "lean/HardConformalCert/Proofs/HardBudgetEnvelope.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.hc02_exhaustion_unclamped_breaches_budget"
+      file: "lean/HardConformalCert/Proofs/HardBudgetEnvelope.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.p1_cumMiscovInt_bounds"
+      file: "lean/HardConformalCert/Proofs/HardBudgetEnvelope.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.p1_slack_interval_enclosure"
+      file: "lean/HardConformalCert/Proofs/HardBudgetEnvelope.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.p1_w1_soft_breach_vs_hard_clamp"
+      file: "lean/HardConformalCert/Proofs/HardBudgetEnvelope.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.hc03_monotone_regularity_coupling"
+      file: "lean/HardConformalCert/Proofs/SizeCoverageCoupling.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.hc03_excess_in_qinterval"
+      file: "lean/HardConformalCert/Proofs/SizeCoverageCoupling.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.hc04_two_step_bracketing"
+      file: "lean/HardConformalCert/Proofs/SizeCoverageCoupling.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.hc04_finsum_cumulative_bracketing"
+      file: "lean/HardConformalCert/Proofs/SizeCoverageCoupling.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.p2_finsum_int_scaled_bracketing"
+      file: "lean/HardConformalCert/Proofs/SizeCoverageCoupling.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.p2_constant_inflation_cumulative_bounds"
+      file: "lean/HardConformalCert/Proofs/SizeCoverageCoupling.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.p2_excess_interval_minkowski_sum"
+      file: "lean/HardConformalCert/Proofs/SizeCoverageCoupling.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.hc05_algebraic_trichotomy_separation"
+      file: "lean/HardConformalCert/Proofs/PriceTrichotomy.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.hc05_trichotomy_r6_horizon_roots"
+      file: "lean/HardConformalCert/Proofs/PriceTrichotomy.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.hc06_uniform_vs_hindsight_ratio"
+      file: "lean/HardConformalCert/Proofs/PriceTrichotomy.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.hc07_uniform_omega_t_third_lower_bound"
+      file: "lean/HardConformalCert/Proofs/PriceTrichotomy.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.hc07_uniform_amgm_tightness_at_balance"
+      file: "lean/HardConformalCert/Proofs/PriceTrichotomy.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.hc08_hindsight_omega_sqrt_t_lower_bound"
+      file: "lean/HardConformalCert/Proofs/PriceTrichotomy.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.hc08_hindsight_amgm_tightness_at_balance"
+      file: "lean/HardConformalCert/Proofs/PriceTrichotomy.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.p3_w2_trichotomy_r8_witness"
+      file: "lean/HardConformalCert/Proofs/PriceTrichotomy.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.p3_w3_amgm_tightness_witness"
+      file: "lean/HardConformalCert/Proofs/PriceTrichotomy.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.hc09_empirical_quantile_domination"
+      file: "lean/HardConformalCert/Proofs/AdaptiveScoreTracking.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.p4_qstar_in_empirical_interval"
+      file: "lean/HardConformalCert/Proofs/AdaptiveScoreTracking.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.p4_empirical_excess_pos"
+      file: "lean/HardConformalCert/Proofs/AdaptiveScoreTracking.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.p4_cumulative_empirical_excess_bound"
+      file: "lean/HardConformalCert/Proofs/AdaptiveScoreTracking.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.p4_zero_error_recovers_oracle"
+      file: "lean/HardConformalCert/Proofs/AdaptiveScoreTracking.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.p5_slack_ville_isomorphism"
+      file: "lean/HardConformalCert/Proofs/Channel1BarrierBridge.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.hc10_channel1_cbf_ville_bridge"
+      file: "lean/HardConformalCert/Proofs/Channel1BarrierBridge.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.p5_evergreen_surface_cap_safety"
+      file: "lean/HardConformalCert/Proofs/Channel1BarrierBridge.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.p5_k_step_cbf_forward_invariance"
+      file: "lean/HardConformalCert/Proofs/Channel1BarrierBridge.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.Proofs.p5_connectome_surface_cap_witness"
+      file: "lean/HardConformalCert/Proofs/Channel1BarrierBridge.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.hardconformalcert_wire_json_lf_hygiene"
+      file: "lean/HardConformalCert.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.hardconformalcert_golden_rows_lf_hygiene"
+      file: "lean/HardConformalCert.lean"
+      sorry_count: 0
+    - declaration: "HardConformalCert.hardconformalcert_frontier_complete_pack"
+      file: "lean/HardConformalCert.lean"
+      sorry_count: 0

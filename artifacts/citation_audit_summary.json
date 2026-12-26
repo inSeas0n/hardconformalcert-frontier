@@ -1,0 +1,80 @@
+{
+  "schema_version": "hardconformalcert.citation_audit_summary.v1",
+  "ok": true,
+  "passed": true,
+  "manuscript": "docs/REPORT.md",
+  "parse_model": "gemini-4-neon-xhigh",
+  "compare_model": "gemini-4-neon-xhigh",
+  "total_references": 5,
+  "verified_references": 5,
+  "correct_count": 5,
+  "fabricated_references": 0,
+  "unresolved_count": 0,
+  "minor_inconsistency": 0,
+  "major_inconsistency": 0,
+  "skipped_count": 0,
+  "needs_web_search": 0,
+  "references": [
+    {
+      "ref_id": "ref-1",
+      "title": "The Price of Hard Coverage Constraints in Online Conformal Prediction",
+      "year": "2026",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W7236061543",
+      "arxiv_id": "2611.22646",
+      "fulltext_source": "arxiv"
+    },
+    {
+      "ref_id": "ref-2",
+      "title": "Adaptive Conformal Inference Under Distribution Shift",
+      "year": "2021",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W3172668605",
+      "arxiv_id": "2106.00170",
+      "fulltext_source": "arxiv"
+    },
+    {
+      "ref_id": "ref-3",
+      "title": "Conformal PID Control for Time Series Prediction",
+      "year": "2023",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W7133239795",
+      "doi": "10.52202/075280-1000",
+      "fulltext_source": "arxiv"
+    },
+    {
+      "ref_id": "ref-4",
+      "title": "Control Barrier Functions: Theory and Applications",
+      "year": "2019",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W2925329277",
+      "doi": "10.23919/ecc.2019.8796030",
+      "arxiv_id": "1903.11199",
+      "fulltext_source": "arxiv"
+    },
+    {
+      "ref_id": "ref-5",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "year": "2021",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "openalex_id": "W3178506813",
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "fulltext_source": "openalex"
+    }
+  ],
+  "claim_entailment": {
+    "pdfs_matched": 5,
+    "pdfs_total": 5,
+    "claims_checked": 22,
+    "supported": 15,
+    "inconclusive": 7,
+    "contradicted": 0,
+    "no_fulltext": 0,
+    "note": "All 5/5 bibliographic references verified CORRECT with 5/5 full-text PDFs matched (sim = 1.000) and 0 contradictions; 7 inconclusive items reflect notation generalization (additive budget B >= 0 vs. B = 0 main theorem and discrete vs. continuous CBF form)."
+  }
+}

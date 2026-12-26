@@ -1,0 +1,18 @@
+# HardConformalCert — Pure-Init Lean 4.37.0 Verification of Hard Online Conformal Constraints (`arXiv:2611.22646`)
+> Formal 5-pillar proofs (P1-P5), sharpness witnesses (W1-W3), zero-dep Python exact-rational engine, red-team suite (RT1-RT4), and read-only Channel-1 Connectome calibration & Evergreen CBF audit for Mingrui Liu (arXiv:2611.22646), consuming verbatim ConstellationCore v2.0.0 (RatQ, LinAlg, FinSum, CertComb, RatInterval, WireJson; 44 refs, 0 duplicates).
+> Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent research; not affiliated with the author of arXiv:2611.22646, George Mason University, Google/DeepMind/Alphabet, or Springer Nature.
+> Version: `v1.0.0` (Local Pre-Publish Sealed) | Canon: ConstellationCore v2.0.0 (https://doi.org/10.5281/zenodo.25448872)
+
+## Verified Metrics (0 B GPU)
+- Lean 4.37.0 (`lake_dir = "lean"`): 17 positive modules (16 project + 1 vendored `ConstellationCoreSingle.lean` v2.0.0, 59/59 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)
+- Theorems: 74 project public (4 `[]`, 70 `[propext]`, 0 Classical.choice, 0 Quot.sound) + 438 canon = 512 total; 0 orphaned Tier-1 specs
+- Palomar `lean/Challenge.lean`: 36 `example`s, 37 `#guard_msgs` pins (4 `[]`, 33 `[propext]`); 5/5 kernels `KERNEL_PARANOID`
+- Golden parity: 128/128 balanced vectors across 8 families (`agreement_rate = 1.0`, `pearson_r = 1.0`, `max_abs_drift = 0.0`)
+- Anti-Goodhart Dual TCB (24 project files / 25 total): Tier-1 39 LOC (`0.8270% <= 5.00%` of 4,716 project LOC) + Tier-2 682 + Proofs 1,818 + Host 2,177 = 4,716; + 5,726 vendor = 10,442 (`0.3735%`, 0-LOC Lean delta vs `rc`)
+- Controls: 9/9 `lean/neg/neg_01..09.lean` kernel refutations (`rc = 1`, zero literal `sorry`); 8/8 `trust_audit` self-tests; 4/4 `RT1-RT4`; 14/14 pytest; 0 `ruff`/`ty` issues; `rc trust-audit reuse-audit` `PIN_VERIFIED`
+
+## Key Repo-Relative Files
+- `lean/Challenge.lean` & `lean/HardConformalCert/Spec/SecuritySpec.lean`: 37 Palomar pins & 39-LOC Tier-1 spec
+- `lean/HardConformalCert/Proofs/{HardBudgetEnvelope,SizeCoverageCoupling,PriceTrichotomy,AdaptiveScoreTracking,Channel1BarrierBridge}.lean`: P1-P5 proofs
+- `python/{hard_conformal,verify_parity}.py`, `scripts/channel1_connectome_hard_conformal_audit.py`, `tests/test_red_team.py`
+- `docs/REPORT.md`, `docs/TRUSTED_BASE.md`, `scripts/verify_all.py`, `comparator.json`, `formalization.yaml`

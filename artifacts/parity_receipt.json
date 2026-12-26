@@ -1,0 +1,21 @@
+{
+  "schema_version": "hardconformalcert.parity_receipt.v1",
+  "pass": true,
+  "golden_vectors_sha256": "7f680b6cb35a8856576c338306f9d0bbef1b724bb322789ff990c8288c94dce9",
+  "total_vectors": 128,
+  "exact_matches": 128,
+  "agreement_rate": 1.0,
+  "pearson_r": 1.0,
+  "max_abs_drift": 0.0,
+  "families": {
+    "p1_clamp_necessity_boundary": 16,
+    "p1_hard_budget_trace": 16,
+    "p2_size_coverage_finsum": 16,
+    "p3_hindsight_amgm_frontier": 16,
+    "p3_trichotomy_separation": 16,
+    "p3_uniform_amgm_frontier": 16,
+    "p4_adaptive_empirical_tracking": 16,
+    "p5_channel1_cbf_ville_bridge": 16
+  },
+  "mismatches": []
+}
